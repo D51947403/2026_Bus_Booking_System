@@ -11,27 +11,57 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class BusBooking extends JFrame {
+
+
+    // Variables declaration - do not modify
+    private JButton b1;
+    private javax.swing.JButton b2;
+    private javax.swing.JButton b3;
+    private javax.swing.JComboBox c1;
+    private javax.swing.JComboBox c2;
+    private javax.swing.JComboBox c3;
+    private com.toedter.calendar.JCalendar ca1;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JScrollPane jScrollPane1;
+    public javax.swing.JTextField t;
+    private javax.swing.JTextField t1;
+    private javax.swing.JTextArea t2;
+    private javax.swing.JTextField t3;
+
+    Connection connection;
+    PreparedStatement p;
+    ResultSet r;
+
+     Logger logger= Logger.getLogger(BusBooking.class.getName());
+    // End of variables declaration
     public BusBooking() {
         initComponents();
         Date date=new Date();
         ca1.getDayChooser().setMinSelectableDate(date);
         connect();
     }
-    Connection c;
-    PreparedStatement p;
-    ResultSet r;
+
     public void connect()
     {
         try {
             Class.forName("com.mysql.cj.jdbc.Driver");
             try {
-                c=DriverManager.getConnection("jdbc:mysql://localhost:3306/bus_booking","root","root");
+                connection=DriverManager.getConnection("jdbc:mysql://localhost:3306/bus_booking","*****","*****");
             } catch (SQLException ex) {
-                Logger.getLogger(BusBooking.class.getName()).log(Level.SEVERE, null, ex);
+                logger.log(Level.SEVERE, null, ex);
+                logger.info(ex.toString());
             }
 
         } catch (ClassNotFoundException ex) {
-            Logger.getLogger(BusBooking.class.getName()).log(Level.SEVERE, null, ex);
+            logger.log(Level.SEVERE, null, ex);
         }
 
     }
@@ -136,6 +166,7 @@ public class BusBooking extends JFrame {
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
+
         layout.setHorizontalGroup(
                 layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(layout.createSequentialGroup()
@@ -320,7 +351,7 @@ public class BusBooking extends JFrame {
             String s6=(String)t3.getText();
 
 
-            p=c.prepareStatement("insert into booking_detail(user_name,s_source,destination,no_of_passenger,bus_time,doj,paid_amt)values(?,?,?,?,?,?,?)");
+            p=connection.prepareStatement("insert into booking_detail(user_name,s_source,destination,no_of_passenger,bus_time,doj,paid_amt)values(?,?,?,?,?,?,?)");
             p.setString(1,s);
             p.setString(2,s1);
             p.setString(3,s2);
@@ -379,27 +410,4 @@ public class BusBooking extends JFrame {
 
     }
 
-    // Variables declaration - do not modify
-    private javax.swing.JButton b1;
-    private javax.swing.JButton b2;
-    private javax.swing.JButton b3;
-    private javax.swing.JComboBox c1;
-    private javax.swing.JComboBox c2;
-    private javax.swing.JComboBox c3;
-    private com.toedter.calendar.JCalendar ca1;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
-    private javax.swing.JScrollPane jScrollPane1;
-    public javax.swing.JTextField t;
-    private javax.swing.JTextField t1;
-    private javax.swing.JTextArea t2;
-    private javax.swing.JTextField t3;
-    // End of variables declaration
 }
